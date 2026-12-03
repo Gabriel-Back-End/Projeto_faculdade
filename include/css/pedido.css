@@ -1,0 +1,401 @@
+/* ==========================================================
+   Pizzaria Pezzo - estilo base (cabeçalho, botões, rodapé)
+   Imagens em ../img/  (include/img)
+   ========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Oswald:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap');
+
+:root {
+  --vermelho: #b3261e;
+  --vermelho-escuro: #8c1d17;
+  --creme: #fff8e6;
+  --escuro: #151515;
+  --amarelo: #fcbe10;
+  --amarelo-escuro: #e6a800;
+  --borda: #ead9a8;
+  --verde: #25a244;
+  --titulo: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+  --texto: 'Open Sans', Arial, Helvetica, sans-serif;
+  --script: 'Caveat', cursive;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--texto); background: #fff; color: var(--escuro); line-height: 1.6; }
+img { max-width: 100%; display: block; }
+
+/* ===== MENU ===== */
+.menu {
+  position: sticky; top: 0; z-index: 100;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,.12);
+}
+.menu-container {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 20px;
+}
+.logo {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--escuro); text-decoration: none;
+  font-family: var(--titulo); font-size: 1.35rem; font-weight: 600; letter-spacing: .5px;
+}
+.logo img { height: 56px; width: auto; }
+.menu-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+.menu-links a {
+  color: var(--escuro); text-decoration: none; font-size: 1rem; font-weight: 600;
+  padding: 6px 0; border-bottom: 3px solid transparent; transition: border-color .2s, color .2s;
+}
+.menu-links a:hover, .menu-links a.ativo { border-color: var(--amarelo); }
+.btn-pedir {
+  background: var(--amarelo); color: var(--escuro) !important;
+  padding: 10px 22px !important; border-radius: 12px; font-weight: 700 !important;
+  font-family: var(--titulo); letter-spacing: .5px; text-transform: uppercase;
+  border: none !important; transition: background .2s, transform .1s;
+}
+.btn-pedir:hover { background: var(--amarelo-escuro); }
+.menu-toggle { display: none; background: none; border: none; color: var(--escuro); font-size: 1.9rem; cursor: pointer; }
+
+@media (max-width: 800px) {
+  .menu-toggle { display: block; }
+  .logo span { font-size: 1.1rem; }
+  .logo img { height: 46px; }
+  .menu-links {
+    display: none; flex-direction: column; gap: 0;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: #fff; box-shadow: 0 8px 14px rgba(0,0,0,.15);
+  }
+  .menu-links.aberto { display: flex; }
+  .menu-links li { width: 100%; text-align: center; }
+  .menu-links a { display: block; padding: 16px; border: none; }
+  .menu-links a.ativo { background: #fff4cc; }
+  .btn-pedir { margin: 12px auto; display: inline-block !important; }
+}
+
+/* ===== Botões ===== */
+.botao {
+  display: inline-block; text-decoration: none; font-weight: 700;
+  font-family: var(--titulo); letter-spacing: .5px; font-size: 1.05rem;
+  padding: 13px 32px; border-radius: 30px; transition: background .2s, transform .1s;
+}
+.botao-escuro { background: var(--escuro); color: #fff; }
+.botao-escuro:hover { background: #333; }
+.botao-amarelo { background: var(--amarelo); color: var(--escuro); }
+.botao-amarelo:hover { background: var(--amarelo-escuro); }
+
+/* ===== RODAPÉ ===== */
+footer {
+  background: #0b0b0b url('../img/textura-preta.jpg') center/cover;
+  color: #ddd; padding: 46px 20px 22px; border-top: 4px solid var(--amarelo);
+}
+.rodape {
+  max-width: 1150px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.3fr; gap: 0;
+}
+.rodape > div { padding: 4px 26px; border-left: 2px dashed rgba(252,190,16,.5); }
+.rodape > div:first-child { border-left: none; text-align: center; }
+.rodape img { height: 100px; width: auto; margin: 0 auto 10px; }
+.rodape h4 {
+  font-family: var(--titulo); color: var(--amarelo); font-size: 1.15rem;
+  letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px;
+}
+.rodape p, .rodape li, .rodape a { font-size: .93rem; color: #e8e8e8; line-height: 1.7; }
+.rodape ul { list-style: none; }
+.rodape a { text-decoration: none; }
+.rodape a:hover { color: var(--amarelo); }
+.rodape strong { color: var(--amarelo); }
+.copyright {
+  max-width: 1150px; margin: 30px auto 0; padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  text-align: center; font-size: .9rem; color: #ccc;
+}
+.copyright p { margin: 0; }
+@media (max-width: 800px) {
+  .rodape { grid-template-columns: 1fr; gap: 24px; }
+  .rodape > div { border-left: none; border-top: 2px dashed rgba(252,190,16,.4); padding: 20px 6px 0; }
+  .rodape > div:first-child { border-top: none; padding-top: 0; }
+}
+
+/* ===== PEDIDO ===== */
+body { background: #fdf5e4 url('../img/textura-amarela.jpg') center top / 1200px repeat; }
+.banner {
+  text-align: center; padding: 44px 20px; color: #fff;
+  background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.7)), url('../img/forno-cardapio.jpg') center/cover;
+}
+.banner h1 { font-family: var(--titulo); text-transform: uppercase; letter-spacing: 2px; font-size: clamp(2rem, 5vw, 3rem); color: var(--amarelo); }
+.banner p { font-size: 1.05rem; }
+.btn-add { border: 2px solid var(--escuro); }
+.btn-send { font-family: var(--titulo); text-transform: uppercase; letter-spacing: 1px; }
+footer { margin-top: 30px; }
+
+/* ===== Container principal ===== */
+main {
+  max-width: 680px;
+  margin: 30px auto 60px;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+main section {
+  background: #fff;
+  border-radius: 14px;
+  padding: 22px 22px 24px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+  border-top: 5px solid var(--amarelo);
+}
+
+main h2 {
+  font-family: var(--titulo);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  font-size: 1.4rem;
+  color: var(--escuro);
+  margin-bottom: 14px;
+}
+
+/* ===== Campos ===== */
+main label {
+  display: block;
+  font-weight: bold;
+  font-size: .95rem;
+  margin: 14px 0 6px;
+}
+
+main label:first-of-type {
+  margin-top: 0;
+}
+
+main input[type="text"],
+main input[type="number"],
+main select,
+main textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--escuro);
+  background: var(--creme);
+  border: 2px solid var(--borda);
+  border-radius: 10px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+main textarea {
+  resize: vertical;
+}
+
+main input:focus,
+main select:focus,
+main textarea:focus {
+  outline: none;
+  border-color: var(--amarelo-escuro);
+  box-shadow: 0 0 0 3px rgba(252, 190, 16, .3);
+}
+
+main ::placeholder {
+  color: #9a8f80;
+}
+
+/* Tamanho + quantidade lado a lado */
+.row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 14px;
+}
+
+.row label {
+  margin-top: 14px;
+}
+
+.hint {
+  font-size: .85rem;
+  color: #7a7060;
+  margin: -2px 0 10px;
+}
+
+/* ===== Ingredientes ===== */
+.ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+main .check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 14px;
+  font-weight: normal;
+  font-size: .9rem;
+  background: var(--creme);
+  border: 2px solid var(--borda);
+  border-radius: 25px;
+  cursor: pointer;
+  user-select: none;
+  transition: background .2s, border-color .2s;
+}
+
+.check input {
+  accent-color: var(--vermelho);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+
+.check:hover {
+  border-color: var(--amarelo-escuro);
+}
+
+.check:has(input:checked) {
+  background: #fde4e0;
+  border-color: var(--vermelho);
+  color: var(--vermelho-escuro);
+  text-decoration: line-through;
+}
+
+/* ===== Botões ===== */
+.btn-add,
+.btn-send {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: bold;
+  font-family: inherit;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background .2s, transform .1s;
+}
+
+.btn-add {
+  margin-top: 18px;
+  background: var(--amarelo);
+  color: var(--escuro);
+}
+
+.btn-add:hover {
+  background: #ffc233;
+}
+
+.btn-send {
+  background: var(--verde);
+  color: #fff;
+  font-size: 1.1rem;
+  padding: 16px;
+}
+
+.btn-send:hover:not(:disabled) {
+  background: #1e8a39;
+}
+
+.btn-add:active,
+.btn-send:active:not(:disabled) {
+  transform: scale(.98);
+}
+
+.btn-send:disabled {
+  background: #c9c2b6;
+  color: #fff;
+  cursor: not-allowed;
+}
+
+/* ===== Lista do pedido ===== */
+.empty {
+  text-align: center;
+  color: #8a8070;
+  padding: 18px 0;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--borda);
+}
+
+.item:first-child {
+  padding-top: 0;
+}
+
+.item small {
+  display: block;
+  margin-top: 4px;
+  font-size: .85rem;
+  color: #7a7060;
+}
+
+.remove {
+  margin-top: 6px;
+  background: none;
+  border: none;
+  color: var(--vermelho);
+  font-size: .85rem;
+  font-family: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.remove:hover {
+  color: var(--vermelho-escuro);
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 2px solid var(--escuro);
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.total span:last-child {
+  color: var(--vermelho);
+}
+
+/* ===== Utilitários ===== */
+.hidden {
+  display: none !important;
+}
+
+.error {
+  min-height: 1.2em;
+  text-align: center;
+  color: var(--vermelho-escuro);
+  font-weight: bold;
+  font-size: .95rem;
+  margin-bottom: -8px;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 800px) {
+  main {
+    margin-top: 20px;
+  }
+
+  main section {
+    padding: 18px 16px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .item {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .item > div:last-child {
+    text-align: left !important;
+  }
+}

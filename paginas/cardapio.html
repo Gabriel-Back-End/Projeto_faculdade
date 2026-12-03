@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cardápio - Pizzaria Pezzo</title>
+  <link rel="stylesheet" href="../include/css/cardapio.css">
+</head>
+<body>
+
+  <header class="menu">
+    <nav class="menu-container">
+      <a href="menu.html" class="logo"><img src="../include/img/logo.png" alt="Pizza Pezzo - Desde 1995"><span>Pizzaria Pezzo</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+
+      <ul class="menu-links" id="menuLinks">
+        <li><a href="menu.html">Início</a></li>
+        <li><a href="cardapio.html" class="ativo">Cardápio</a></li>
+        <li><a href="sobre.html">Sobre nós</a></li>
+        <li><a href="pedido.html" class="btn-pedir">Peça agora</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="banner">
+    <img class="banner-logo" src="../include/img/logo-claro.png" alt="">
+    <h1>Nosso Cardápio</h1>
+    <p>“Assar pizza no forno a lenha não é apenas um processo industrial, é um ritual que preserva a alma do sabor desde 1995.”</p>
+    <p class="sub">Escolha sua favorita e peça agora mesmo.</p>
+  </section>
+
+  <main class="container">
+
+    <!-- Filtros -->
+    <div class="filtros">
+      <button class="filtro ativo" data-filtro="todas">Todas</button>
+      <button class="filtro" data-filtro="pizzas">Pizzas</button>
+      <button class="filtro" data-filtro="bebidas">Bebidas</button>
+    </div>
+
+    <!-- PIZZAS -->
+    <section class="categoria" data-categoria="pizzas">
+      <h2>🍕 Pizzas</h2>
+      <div class="itens">
+        <article class="item">
+          <div>
+            <h3>Mussarela</h3>
+            <p>Queijo tipo mussarela.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 28,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 45,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Calabresa</h3>
+            <p>Calabresa com cebola.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 28,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 45,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Frango com Catupiry</h3>
+            <p>Frango coberto com catupiry.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 32,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 65,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Marguerita</h3>
+            <p>Mussarela, tomate, manjericão e parmesão.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 30,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 60,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Napolitana</h3>
+            <p>Mussarela, tomate e parmesão.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 30,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 60,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Portuguesa</h3>
+            <p>Presunto, ovo, cebola e mussarela.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 30,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 60,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Baiana</h3>
+            <p>Calabresa moída apimentada com cebola.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 28,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 60,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Palmito</h3>
+            <p>Palmito com mussarela.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 30,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 60,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Italiana</h3>
+            <p>Catupiry com milho.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 30,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 60,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>2 Queijos</h3>
+            <p>Mussarela e catupiry.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 30,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 60,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>3 Queijos</h3>
+            <p>Mussarela, provolone e catupiry.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 32,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 65,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>4 Queijos</h3>
+            <p>Mussarela, provolone, catupiry e gorgonzola.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 34,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 70,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Atum</h3>
+            <p>Atum sólido com cebola.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 32,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 65,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Atum com Catupiry</h3>
+            <p>Atum com catupiry.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 34,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 70,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Atum com Mussarela</h3>
+            <p>Atum com mussarela.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 34,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 70,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Milho</h3>
+            <p>Mussarela com milho.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 28,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 55,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Brócolis</h3>
+            <p>Mussarela, brócolis e bacon.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 32,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 60,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Argentina</h3>
+            <p>Mussarela com alho.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 28,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 55,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Bauru</h3>
+            <p>Presunto, tomate e mussarela.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 30,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 60,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Toscana</h3>
+            <p>Mussarela e champignon.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 32,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 65,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Calabresa com Queijo</h3>
+            <p>Calabresa coberta com mussarela.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 30,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 60,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Minestrona</h3>
+            <p>Mussarela com rodelas de calabresa.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 30,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 60,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Lombinho</h3>
+            <p>Lombo canadense coberto com catupiry.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 35,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 70,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Pepperoni</h3>
+            <p>Mussarela com pepperoni.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 37,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 75,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Casela</h3>
+            <p>Palmito, champignon, mussarela e bacon.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 35,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 70,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Siciliana</h3>
+            <p>Mussarela, champignon, bacon e cebola.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 30,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 60,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Paranaense</h3>
+            <p>Calabresa, pimenta, ovo e cebola.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 30,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 60,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Tropical</h3>
+            <p>Presunto, palmito, mussarela e bacon.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 32,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 65,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Bacon</h3>
+            <p>Mussarela, bacon e cebola.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 30,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 60,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Escarola</h3>
+            <p>Escarola, mussarela e bacon.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Brotinho</span><strong>R$ 30,00</strong></div>
+            <div class="preco"><span>Grande</span><strong>R$ 60,00</strong></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BEBIDAS -->
+    <section class="categoria" data-categoria="bebidas">
+      <h2>🥤 Bebidas</h2>
+      <div class="itens">
+        <article class="item">
+          <div>
+            <h3>Refrigerante Lata</h3>
+            <p>Coca-Cola, Guaraná ou Fanta (350 ml).</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>Lata</span><strong>R$ 6,00</strong></div>
+          </div>
+        </article>
+        <article class="item">
+          <div>
+            <h3>Refrigerante 2L</h3>
+            <p>Coca-Cola ou Guaraná.</p>
+          </div>
+          <div class="precos">
+            <div class="preco"><span>2 litros</span><strong>R$ 14,00</strong></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="cta">
+      <a href="pedido.html">Fazer meu pedido</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="rodape">
+      <div>
+        <img src="../include/img/logo-claro.png" alt="Pizza Pezzo - Desde 1995">
+        <p>Desde 1995 trazendo<br><strong>sabor e qualidade</strong> pra você!</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="menu.html">Início</a></li>
+          <li><a href="cardapio.html">Cardápio</a></li>
+          <li><a href="sobre.html">Sobre nós</a></li>
+          <li><a href="pedido.html">Peça agora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Siga-nos</h4>
+        <ul>
+          <li><a href="https://wa.me/5511973795498" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <p>R. Paraná, 362 - Vila Maria Tereza<br>Guarulhos - SP</p>
+        <p><a href="https://wa.me/5511973795498" target="_blank" rel="noopener">(11) 97379-5498</a></p>
+        <p>Qua, Qui, Dom: 18h às 23h<br>Sex e Sáb: 18h às 00h</p>
+      </div>
+    </div>
+    <div class="copyright"><p>©️ 2026 Pizzaria Pezzo · Todos os direitos reservados</p></div>
+  </footer>
+
+  <script>
+    // Menu mobile
+    const toggle = document.getElementById('menuToggle');
+    const links = document.getElementById('menuLinks');
+    toggle.addEventListener('click', () => links.classList.toggle('aberto'));
+    links.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => links.classList.remove('aberto'))
+    );
+
+    // Filtro por categoria
+    const botoes = document.querySelectorAll('.filtro');
+    const categorias = document.querySelectorAll('.categoria');
+
+    botoes.forEach(botao => {
+      botao.addEventListener('click', () => {
+        botoes.forEach(b => b.classList.remove('ativo'));
+        botao.classList.add('ativo');
+
+        const filtro = botao.dataset.filtro;
+        categorias.forEach(cat => {
+          cat.style.display =
+            (filtro === 'todas' || cat.dataset.categoria === filtro) ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

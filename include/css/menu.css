@@ -1,0 +1,236 @@
+/* ==========================================================
+   Pizzaria Pezzo - estilo base (cabeçalho, botões, rodapé)
+   Imagens em ../img/  (include/img)
+   ========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Oswald:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap');
+
+:root {
+  --vermelho: #b3261e;
+  --vermelho-escuro: #8c1d17;
+  --creme: #fff8e6;
+  --escuro: #151515;
+  --amarelo: #fcbe10;
+  --amarelo-escuro: #e6a800;
+  --borda: #ead9a8;
+  --verde: #25a244;
+  --titulo: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+  --texto: 'Open Sans', Arial, Helvetica, sans-serif;
+  --script: 'Caveat', cursive;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--texto); background: #fff; color: var(--escuro); line-height: 1.6; }
+img { max-width: 100%; display: block; }
+
+/* ===== MENU ===== */
+.menu {
+  position: sticky; top: 0; z-index: 100;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,.12);
+}
+.menu-container {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 20px;
+}
+.logo {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--escuro); text-decoration: none;
+  font-family: var(--titulo); font-size: 1.35rem; font-weight: 600; letter-spacing: .5px;
+}
+.logo img { height: 56px; width: auto; }
+.menu-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+.menu-links a {
+  color: var(--escuro); text-decoration: none; font-size: 1rem; font-weight: 600;
+  padding: 6px 0; border-bottom: 3px solid transparent; transition: border-color .2s, color .2s;
+}
+.menu-links a:hover, .menu-links a.ativo { border-color: var(--amarelo); }
+.btn-pedir {
+  background: var(--amarelo); color: var(--escuro) !important;
+  padding: 10px 22px !important; border-radius: 12px; font-weight: 700 !important;
+  font-family: var(--titulo); letter-spacing: .5px; text-transform: uppercase;
+  border: none !important; transition: background .2s, transform .1s;
+}
+.btn-pedir:hover { background: var(--amarelo-escuro); }
+.menu-toggle { display: none; background: none; border: none; color: var(--escuro); font-size: 1.9rem; cursor: pointer; }
+
+@media (max-width: 800px) {
+  .menu-toggle { display: block; }
+  .logo span { font-size: 1.1rem; }
+  .logo img { height: 46px; }
+  .menu-links {
+    display: none; flex-direction: column; gap: 0;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: #fff; box-shadow: 0 8px 14px rgba(0,0,0,.15);
+  }
+  .menu-links.aberto { display: flex; }
+  .menu-links li { width: 100%; text-align: center; }
+  .menu-links a { display: block; padding: 16px; border: none; }
+  .menu-links a.ativo { background: #fff4cc; }
+  .btn-pedir { margin: 12px auto; display: inline-block !important; }
+}
+
+/* ===== Botões ===== */
+.botao {
+  display: inline-block; text-decoration: none; font-weight: 700;
+  font-family: var(--titulo); letter-spacing: .5px; font-size: 1.05rem;
+  padding: 13px 32px; border-radius: 30px; transition: background .2s, transform .1s;
+}
+.botao-escuro { background: var(--escuro); color: #fff; }
+.botao-escuro:hover { background: #333; }
+.botao-amarelo { background: var(--amarelo); color: var(--escuro); }
+.botao-amarelo:hover { background: var(--amarelo-escuro); }
+
+/* ===== RODAPÉ ===== */
+footer {
+  background: #0b0b0b url('../img/textura-preta.jpg') center/cover;
+  color: #ddd; padding: 46px 20px 22px; border-top: 4px solid var(--amarelo);
+}
+.rodape {
+  max-width: 1150px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.3fr; gap: 0;
+}
+.rodape > div { padding: 4px 26px; border-left: 2px dashed rgba(252,190,16,.5); }
+.rodape > div:first-child { border-left: none; text-align: center; }
+.rodape img { height: 100px; width: auto; margin: 0 auto 10px; }
+.rodape h4 {
+  font-family: var(--titulo); color: var(--amarelo); font-size: 1.15rem;
+  letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px;
+}
+.rodape p, .rodape li, .rodape a { font-size: .93rem; color: #e8e8e8; line-height: 1.7; }
+.rodape ul { list-style: none; }
+.rodape a { text-decoration: none; }
+.rodape a:hover { color: var(--amarelo); }
+.rodape strong { color: var(--amarelo); }
+.copyright {
+  max-width: 1150px; margin: 30px auto 0; padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  text-align: center; font-size: .9rem; color: #ccc;
+}
+.copyright p { margin: 0; }
+@media (max-width: 800px) {
+  .rodape { grid-template-columns: 1fr; gap: 24px; }
+  .rodape > div { border-left: none; border-top: 2px dashed rgba(252,190,16,.4); padding: 20px 6px 0; }
+  .rodape > div:first-child { border-top: none; padding-top: 0; }
+}
+
+/* ===== PÁGINA INICIAL ===== */
+.hero {
+  background: var(--amarelo) url('../img/textura-amarela.jpg') center/cover;
+  overflow: hidden;
+}
+.hero-container {
+  max-width: 1200px; margin: 0 auto; padding: 0 20px;
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 460px;
+}
+.hero-texto { padding: 50px 0; }
+.hero h1 {
+  font-family: var(--titulo); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.08; color: var(--escuro); margin-bottom: 14px;
+}
+.hero h1 em { font-style: normal; color: #a82a0f; display: block; }
+.hero p { font-size: 1.35rem; font-style: italic; margin-bottom: 26px; font-weight: 600; }
+.hero .botoes { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero .botoes a {
+  text-decoration: none; font-weight: 700; font-family: var(--titulo); letter-spacing: .5px;
+  font-size: 1.1rem; padding: 13px 32px; border-radius: 30px; transition: background .2s, color .2s;
+}
+.btn-principal { background: var(--escuro); color: #fff; }
+.btn-principal:hover { background: #333; }
+.btn-secundario { border: 2px solid var(--escuro); color: var(--escuro); }
+.btn-secundario:hover { background: var(--escuro); color: #fff; }
+.hero-imagem { align-self: stretch; display: flex; align-items: center; justify-content: flex-end; }
+.hero-imagem img {
+  width: 118%; max-width: none; margin-right: -20%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%);
+          mask-image: linear-gradient(to right, transparent 0, #000 22%);
+}
+
+/* Pizzas de qualidade */
+.qualidade { max-width: 1150px; margin: 0 auto; padding: 56px 20px 50px; text-align: center; }
+.script { font-family: var(--script); color: var(--amarelo-escuro); font-size: 1.9rem; line-height: 1; }
+.titulo-secao {
+  font-family: var(--titulo); text-transform: uppercase; font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700; margin: 4px 0 30px; display: flex; align-items: center; gap: 18px;
+}
+.titulo-secao::before, .titulo-secao::after { content: ""; flex: 1; height: 2px; background: var(--amarelo); opacity: .7; }
+.fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.fotos img {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px;
+  border: 3px solid var(--amarelo); box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+.destaques { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 26px; text-align: left; }
+.destaque { display: flex; align-items: center; gap: 14px; }
+.destaque .ico {
+  flex: none; width: 64px; height: 64px; border-radius: 50%; background: #fff3c9;
+  display: grid; place-items: center;
+}
+.destaque svg { width: 34px; height: 34px; stroke: var(--amarelo-escuro); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.destaque h3 { font-family: var(--titulo); text-transform: uppercase; font-size: 1.05rem; line-height: 1.2; }
+.destaque p { font-size: .9rem; color: #555; line-height: 1.4; }
+
+/* Tradição */
+.tradicao { background: #fdf5e4; }
+.tradicao-container {
+  max-width: 1100px; margin: 0 auto; padding: 56px 20px;
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: 44px; align-items: center;
+}
+.tradicao img {
+  width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 18px;
+  border: 3px solid var(--amarelo); box-shadow: 0 6px 18px rgba(0,0,0,.18);
+}
+.eyebrow { color: var(--amarelo-escuro); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: .9rem; display: flex; align-items: center; gap: 14px; }
+.eyebrow::after { content: ""; width: 70px; height: 2px; background: var(--amarelo); }
+.tradicao h2 { font-family: var(--titulo); text-transform: uppercase; font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.1; margin: 10px 0 16px; }
+.tradicao p { margin-bottom: 12px; font-size: 1.02rem; }
+.tradicao .botao { margin-top: 10px; }
+
+/* Faixa delivery */
+.faixa-delivery { background: var(--amarelo) url('../img/textura-amarela.jpg') center/cover; }
+.faixa-container {
+  max-width: 1100px; margin: 0 auto; padding: 30px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+}
+.faixa-container .moto { font-size: 3.2rem; line-height: 1; }
+.faixa-container h2 { font-family: var(--titulo); text-transform: uppercase; font-size: 1.7rem; line-height: 1.15; }
+.faixa-container p { font-size: 1rem; max-width: 420px; }
+.faixa-texto { display: flex; align-items: center; gap: 18px; }
+.faixa-container .btn-whats img { width: 270px; transition: transform .15s; }
+.faixa-container .btn-whats:hover img { transform: scale(1.04); }
+
+/* Diferenciais */
+.diferenciais { max-width: 1150px; margin: 0 auto; padding: 44px 20px; display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
+.diferenciais > div { padding: 6px 22px; border-left: 1px solid #e4e4e4; }
+.diferenciais > div:first-child { border-left: none; }
+.diferenciais svg { width: 52px; height: 52px; stroke: var(--amarelo-escuro); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin: 0 auto 10px; }
+.diferenciais h3 { font-family: var(--titulo); text-transform: uppercase; font-size: 1rem; margin-bottom: 4px; }
+.diferenciais p { font-size: .9rem; color: #555; line-height: 1.45; }
+
+/* Endereço */
+.endereco { background: #111; padding: 40px 20px; }
+.endereco-container {
+  max-width: 1100px; margin: 0 auto; background: var(--amarelo) url('../img/textura-amarela.jpg') center/cover;
+  border-radius: 18px; padding: 28px; display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 26px; align-items: center;
+}
+.endereco h3 { font-family: var(--titulo); text-transform: uppercase; font-size: 1.5rem; margin-bottom: 8px; }
+.endereco p { font-size: 1rem; margin-bottom: 8px; }
+.endereco .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.endereco .links a {
+  background: #fff; color: var(--escuro); text-decoration: none; font-weight: 700;
+  padding: 8px 18px; border-radius: 10px; font-size: .95rem; box-shadow: 0 2px 6px rgba(0,0,0,.2);
+}
+.endereco .links a.zap { background: #0f6b2a; color: #fff; }
+.endereco iframe { width: 100%; height: 210px; border: 0; border-radius: 12px; }
+
+@media (max-width: 900px) {
+  .hero-container { grid-template-columns: 1fr; min-height: 0; }
+  .hero-texto { padding: 36px 0 0; text-align: center; }
+  .hero .botoes { justify-content: center; }
+  .hero-imagem img { width: 100%; margin: 0; -webkit-mask-image: none; mask-image: none; }
+  .fotos, .destaques { grid-template-columns: 1fr; }
+  .tradicao-container, .endereco-container { grid-template-columns: 1fr; }
+  .diferenciais { grid-template-columns: 1fr 1fr; gap: 24px 0; }
+  .diferenciais > div:nth-child(3) { border-left: none; }
+  .faixa-container { justify-content: center; text-align: center; }
+  .faixa-texto { flex-direction: column; }
+}

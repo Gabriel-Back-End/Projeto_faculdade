@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Faça seu Pedido - Pizzaria Pezzo</title>
+    <link rel="stylesheet" href="../include/css/pedido.css">
+</head>
+<body>
+
+<header class="menu">
+    <nav class="menu-container">
+      <a href="menu.html" class="logo"><img src="../include/img/logo.png" alt="Pizza Pezzo - Desde 1995"><span>Pizzaria Pezzo</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+
+      <ul class="menu-links" id="menuLinks">
+        <li><a href="menu.html">Início</a></li>
+        <li><a href="cardapio.html">Cardápio</a></li>
+        <li><a href="sobre.html">Sobre nós</a></li>
+        <li><a href="pedido.html" class="btn-pedir">Peça agora</a></li>
+      </ul>
+    </nav>
+  </header>
+
+<section class="banner">
+  <h1>Faça seu pedido</h1>
+  <p>Monte sua pizza e envie direto pelo WhatsApp.</p>
+</section>
+
+<main>
+
+  <!-- DADOS DO CLIENTE -->
+  <section>
+    <h2>1. Seus dados</h2>
+    <label for="nome">Nome</label>
+    <input type="text" id="nome" placeholder="Seu nome" autocomplete="name" maxlength="60">
+
+    <label for="entrega">Como deseja receber?</label>
+    <select id="entrega">
+      <option value="Entrega">Entrega</option>
+      <option value="Retirada no local">Retirada no local</option>
+    </select>
+
+    <div id="blocoEndereco">
+      <label for="endereco">Endereço de entrega</label>
+      <input type="text" id="endereco" placeholder="Rua, número, bairro" autocomplete="street-address" maxlength="255">
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Escolha sua pizza</h2>
+
+    <label for="sabor">Sabor</label>
+    <select id="sabor"></select>
+
+    <div class="row">
+      <div>
+        <label for="tamanho">Tamanho</label>
+        <select id="tamanho"></select>
+      </div>
+      <div>
+        <label for="qtd">Quantidade</label>
+        <input type="number" id="qtd" min="1" max="20" value="1">
+      </div>
+    </div>
+
+    <label>Quer tirar algum ingrediente?</label>
+    <p class="hint">Marque os ingredientes que você NÃO quer.</p>
+    <div class="ingredients" id="ingredientes"></div>
+
+    <label for="obsItem">Observação desta pizza (opcional)</label>
+    <input type="text" id="obsItem" placeholder="Ex.: bem assada, borda recheada..." maxlength="255">
+
+    <button type="button" class="btn-add" id="btnAdd">+ Adicionar ao pedido</button>
+  </section>
+
+
+  <section>
+    <h2>3. Seu pedido</h2>
+    <div id="listaPedido"><p class="empty">Nenhuma pizza adicionada ainda.</p></div>
+    <div class="total hidden" id="blocoTotal"><span>Total</span><span id="total">R$ 0,00</span></div>
+  </section>
+
+
+  <section>
+    <h2>4. Forma de pagamento</h2>
+    <select id="pagamento">
+      <option value="Pix">Pix</option>
+      <option value="Cartão de crédito">Cartão de crédito</option>
+      <option value="Cartão de débito">Cartão de débito</option>
+      <option value="Dinheiro">Dinheiro</option>
+    </select>
+
+    <div id="blocoTroco" class="hidden">
+      <label for="troco">Precisa de troco para quanto?</label>
+      <input type="text" id="troco" placeholder="Ex.: R$ 100,00 (deixe vazio se não precisar)" maxlength="40">
+    </div>
+
+    <label for="obsGeral">Observações gerais (opcional)</label>
+    <textarea id="obsGeral" rows="2" maxlength="1000" placeholder="Ex.: interfone não funciona, ligar ao chegar..."></textarea>
+  </section>
+
+  <p class="error" id="erro"></p>
+  <button type="button" class="btn-send" id="btnEnviar" disabled>Enviar pedido</button>
+
+</main>
+
+  <footer>
+    <div class="rodape">
+      <div>
+        <img src="../../include/img/logo-claro.png" alt="Pizza Pezzo - Desde 1995">
+        <p>Desde 1995 trazendo<br><strong>sabor e qualidade</strong> pra você!</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="menu.html">Início</a></li>
+          <li><a href="cardapio.html">Cardápio</a></li>
+          <li><a href="sobre.html">Sobre nós</a></li>
+          <li><a href="pedido.html">Peça agora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Siga-nos</h4>
+        <ul>
+          <li><a href="https://wa.me/5511973795498" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <p>R. Paraná, 362 - Vila Maria Tereza<br>Guarulhos - SP</p>
+        <p><a href="https://wa.me/5511973795498" target="_blank" rel="noopener">(11) 97379-5498</a></p>
+        <p>Qua, Qui, Dom: 18h às 23h<br>Sex e Sáb: 18h às 00h</p>
+      </div>
+    </div>
+    <div class="copyright"><p>©️ 2026 Pizzaria Pezzo · Todos os direitos reservados</p></div>
+  </footer>
+
+<script>
+
+  const WHATSAPP = "5511973795498";
+  // Endereço do JSP que grava no banco (mesma pasta deste arquivo)
+  const URL_SALVAR = "salvarPedido.jsp";
+  const TEXTO_BOTAO = "Enviar pedido";
+
+  // IMPORTANTE: os nomes de tamanhos e sabores abaixo precisam ser
+  // IGUAIS aos cadastrados nas tabelas "tamanho" e "pizza" do banco
+  // (os preços ficam na tabela "preco_pizza").
+  const TAMANHOS = [
+    { nome: "Brotinho (4 pedaços)" },
+    { nome: "Grande" }
+  ];
+
+  // precos: [Brotinho, Grande] - conforme o cardápio
+  const PIZZAS = [
+    { nome: "Mussarela", precos: [28, 45], ingredientes: ["Mussarela"] },
+    { nome: "Calabresa", precos: [28, 45], ingredientes: ["Calabresa", "Cebola"] },
+    { nome: "Frango com Catupiry", precos: [32, 65], ingredientes: ["Frango", "Catupiry"] },
+    { nome: "Marguerita", precos: [30, 60], ingredientes: ["Mussarela", "Tomate", "Manjericão", "Parmesão"] },
+    { nome: "Napolitana", precos: [30, 60], ingredientes: ["Mussarela", "Tomate", "Parmesão"] },
+    { nome: "Portuguesa", precos: [30, 60], ingredientes: ["Presunto", "Ovo", "Cebola", "Mussarela"] },
+    { nome: "Baiana", precos: [28, 60], ingredientes: ["Calabresa moída apimentada", "Cebola"] },
+    { nome: "Palmito", precos: [30, 60], ingredientes: ["Palmito", "Mussarela"] },
+    { nome: "Italiana", precos: [30, 60], ingredientes: ["Catupiry", "Milho"] },
+    { nome: "2 Queijos", precos: [30, 60], ingredientes: ["Mussarela", "Catupiry"] },
+    { nome: "3 Queijos", precos: [32, 65], ingredientes: ["Mussarela", "Provolone", "Catupiry"] },
+    { nome: "4 Queijos", precos: [34, 70], ingredientes: ["Mussarela", "Provolone", "Catupiry", "Gorgonzola"] },
+    { nome: "Atum", precos: [32, 65], ingredientes: ["Atum", "Cebola"] },
+    { nome: "Atum com Catupiry", precos: [34, 70], ingredientes: ["Atum", "Catupiry"] },
+    { nome: "Atum com Mussarela", precos: [34, 70], ingredientes: ["Atum", "Mussarela"] },
+    { nome: "Milho", precos: [28, 55], ingredientes: ["Mussarela", "Milho"] },
+    { nome: "Brócolis", precos: [32, 60], ingredientes: ["Mussarela", "Brócolis", "Bacon"] },
+    { nome: "Argentina", precos: [28, 55], ingredientes: ["Mussarela", "Alho"] },
+    { nome: "Bauru", precos: [30, 60], ingredientes: ["Presunto", "Tomate", "Mussarela"] },
+    { nome: "Toscana", precos: [32, 65], ingredientes: ["Mussarela", "Champignon"] },
+    { nome: "Calabresa com Queijo", precos: [30, 60], ingredientes: ["Calabresa", "Mussarela"] },
+    { nome: "Minestrona", precos: [30, 60], ingredientes: ["Mussarela", "Calabresa"] },
+    { nome: "Lombinho", precos: [35, 70], ingredientes: ["Lombo canadense", "Catupiry"] },
+    { nome: "Pepperoni", precos: [37, 75], ingredientes: ["Mussarela", "Pepperoni"] },
+    { nome: "Casela", precos: [35, 70], ingredientes: ["Palmito", "Champignon", "Mussarela", "Bacon"] },
+    { nome: "Siciliana", precos: [30, 60], ingredientes: ["Mussarela", "Champignon", "Bacon", "Cebola"] },
+    { nome: "Paranaense", precos: [30, 60], ingredientes: ["Calabresa", "Pimenta", "Ovo", "Cebola"] },
+    { nome: "Tropical", precos: [32, 65], ingredientes: ["Presunto", "Palmito", "Mussarela", "Bacon"] },
+    { nome: "Bacon", precos: [30, 60], ingredientes: ["Mussarela", "Bacon", "Cebola"] },
+    { nome: "Escarola", precos: [30, 60], ingredientes: ["Escarola", "Mussarela", "Bacon"] }
+  ];
+
+
+  const $ = id => document.getElementById(id);
+  const moeda = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  let pedido = [];
+
+  // Evita que texto digitado quebre o HTML da lista do pedido
+  const esc = s => String(s).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // Menu mobile
+  $("menuToggle").addEventListener("click", () => {
+    $("menuLinks").classList.toggle("aberto");
+  });
+
+  PIZZAS.forEach((p, i) => $("sabor").add(new Option(`${p.nome} — a partir de ${moeda(Math.min(...p.precos))}`, i)));
+  TAMANHOS.forEach((t, i) => $("tamanho").add(new Option(t.nome, i)));
+
+  function renderIngredientes() {
+    const pizza = PIZZAS[$("sabor").value];
+    $("ingredientes").innerHTML = pizza.ingredientes.map(ing =>
+      `<label class="check"><input type="checkbox" value="${esc(ing)}"> Sem ${esc(ing)}</label>`
+    ).join("");
+  }
+  $("sabor").addEventListener("change", renderIngredientes);
+  renderIngredientes();
+
+
+  $("entrega").addEventListener("change", () => {
+    $("blocoEndereco").classList.toggle("hidden", $("entrega").value !== "Entrega");
+  });
+  $("pagamento").addEventListener("change", () => {
+    $("blocoTroco").classList.toggle("hidden", $("pagamento").value !== "Dinheiro");
+  });
+
+
+  $("btnAdd").addEventListener("click", () => {
+    const pizza = PIZZAS[$("sabor").value];
+    const tam = TAMANHOS[$("tamanho").value];
+    const qtd = Math.max(1, Math.min(20, parseInt($("qtd").value) || 1));
+    const removidos = [...document.querySelectorAll("#ingredientes input:checked")].map(c => c.value);
+    const precoUnit = pizza.precos[$("tamanho").value];
+
+    pedido.push({
+      sabor: pizza.nome,
+      tamanho: tam.nome,
+      qtd,
+      removidos,
+      obs: $("obsItem").value.trim(),
+      precoUnit
+    });
+
+
+    $("qtd").value = 1;
+    $("obsItem").value = "";
+    renderIngredientes();
+    renderPedido();
+    $("erro").textContent = "";
+  });
+
+  function renderPedido() {
+    if (!pedido.length) {
+      $("listaPedido").innerHTML = '<p class="empty">Nenhuma pizza adicionada ainda.</p>';
+      $("blocoTotal").classList.add("hidden");
+      $("btnEnviar").disabled = true;
+      return;
+    }
+    $("listaPedido").innerHTML = pedido.map((it, i) => `
+      <div class="item">
+        <div>
+          <strong>${it.qtd}x ${esc(it.sabor)}</strong> — ${esc(it.tamanho)}
+          ${it.removidos.length ? `<small>Sem: ${esc(it.removidos.join(", "))}</small>` : ""}
+          ${it.obs ? `<small>Obs: ${esc(it.obs)}</small>` : ""}
+        </div>
+        <div style="text-align:right">
+          <div>${moeda(it.precoUnit * it.qtd)}</div>
+          <button type="button" class="remove" data-i="${i}">Remover</button>
+        </div>
+      </div>`).join("");
+    const total = pedido.reduce((s, it) => s + it.precoUnit * it.qtd, 0);
+    $("total").textContent = moeda(total);
+    $("blocoTotal").classList.remove("hidden");
+    $("btnEnviar").disabled = false;
+  }
+
+  $("listaPedido").addEventListener("click", e => {
+    if (e.target.classList.contains("remove")) {
+      pedido.splice(Number(e.target.dataset.i), 1);
+      renderPedido();
+    }
+  });
+
+
+  // ===== ENVIO: grava no banco (salvarPedido.jsp) e depois abre o WhatsApp =====
+  $("btnEnviar").addEventListener("click", async () => {
+    const nome = $("nome").value.trim();
+    const entrega = $("entrega").value;
+    const endereco = $("endereco").value.trim();
+    const pag = $("pagamento").value;
+    const troco = $("troco").value.trim();
+    const obsGeral = $("obsGeral").value.trim();
+
+    if (!nome) return erro("Informe seu nome.");
+    if (entrega === "Entrega" && !endereco) return erro("Informe o endereço de entrega.");
+    if (!pedido.length) return erro("Adicione pelo menos uma pizza.");
+
+    const btn = $("btnEnviar");
+    btn.disabled = true;
+    btn.textContent = "Enviando...";
+    $("erro").textContent = "";
+
+    // Abre a aba já no clique, para o navegador não bloquear o pop-up
+    const aba = window.open("", "_blank");
+
+    // Dados enviados ao JSP (o preço NÃO é enviado: o servidor calcula)
+    const dados = new URLSearchParams();
+    dados.append("nome", nome);
+    dados.append("entrega", entrega);
+    dados.append("endereco", entrega === "Entrega" ? endereco : "");
+    dados.append("pagamento", pag);
+    dados.append("troco", pag === "Dinheiro" ? troco : "");
+    dados.append("obsGeral", obsGeral);
+    pedido.forEach(it => {
+      dados.append("sabor", it.sabor);
+      dados.append("tamanho", it.tamanho);
+      dados.append("qtd", it.qtd);
+      dados.append("removidos", it.removidos.join(", "));
+      dados.append("obsItem", it.obs);
+    });
+
+    try {
+      const resp = await fetch(URL_SALVAR, { method: "POST", body: dados });
+      let res;
+      try {
+        res = await resp.json();
+      } catch (_) {
+        throw new Error("Servidor indisponível. Tente novamente.");
+      }
+      if (!res.ok) throw new Error(res.mensagem);
+
+      // Pedido salvo! Monta a mensagem do WhatsApp com o nº e o total do servidor
+      let msg = `*NOVO PEDIDO Nº ${res.id}*\n\n`;
+      msg += `*Cliente:* ${nome}\n`;
+      msg += `*Recebimento:* ${entrega}\n`;
+      if (entrega === "Entrega") msg += `*Endereço:* ${endereco}\n`;
+      msg += `\n*ITENS*\n`;
+      pedido.forEach((it, i) => {
+        msg += `${i + 1}) ${it.qtd}x ${it.sabor} (${it.tamanho}) — ${moeda(it.precoUnit * it.qtd)}\n`;
+        if (it.removidos.length) msg += `   Sem: ${it.removidos.join(", ")}\n`;
+        if (it.obs) msg += `  -  ${it.obs}\n`;
+      });
+      msg += `\n*Total:* ${moeda(res.total)}\n`;
+      msg += `*Pagamento:* ${pag}\n`;
+      if (pag === "Dinheiro") msg += `*Troco para:* ${troco || "Não precisa"}\n`;
+      if (obsGeral) msg += `\n*Observações:* ${obsGeral}\n`;
+
+      const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      if (aba) aba.location = url; else window.location.href = url;
+
+      // Limpa o pedido depois de enviado
+      pedido = [];
+      $("obsGeral").value = "";
+      $("troco").value = "";
+      renderPedido();
+      $("erro").textContent = "";
+      alert(`Pedido nº ${res.id} registrado com sucesso! Obrigado!`);
+    } catch (e) {
+      if (aba) aba.close();
+      erro(e.message || "Erro ao enviar o pedido.");
+      btn.disabled = !pedido.length;
+    } finally {
+      btn.textContent = TEXTO_BOTAO;
+    }
+  });
+
+  function erro(texto) {
+    $("erro").textContent = texto;
+    $("erro").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+</script>
+</body>
+</html>
